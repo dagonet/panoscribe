@@ -13,8 +13,8 @@
     "TECH_STACK": "Python 3.11, uv"
   },
   "manifest_version": 4,
-  "template_version": "v7.0.0",
-  "template_commit": "3efb579662d1b1eaf275c56f501a9e86760a1879",
+  "template_version": "v7.1.0",
+  "template_commit": "e5729b4f84197a0684fef44d29ee721b4df378f0",
   "requires_server": ">=4.1.0",
   "files": {
     ".claude/project-instructions.md": {
@@ -73,12 +73,5 @@
     }
   },
   "instructions_file": ".claude/project-instructions.md",
-  "agent_grants": ".claude/agent-grants.json",
-  "pending_once_notes": [
-    {
-      "file": "PROJECT_CONTEXT.md",
-      "from_commit": "8408c68e59668fa4afbc1a33cd09bf463b789fad",
-      "to_commit": "3efb579662d1b1eaf275c56f501a9e86760a1879"
-    }
-  ]
+  "agent_grants": ".claude/agent-grants.json"
 }
