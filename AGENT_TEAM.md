@@ -33,7 +33,7 @@ Look-up reference, not a read-through — load on demand (`CLAUDE.md` -> *Sessio
 `cct:architect` — cannot commit, push, create PRs, merge, or post comments.
 
 ### The rule that covers every tool, not just `Bash`
-`cct:Explore`/`cct:code-reviewer` hold neither `Edit` nor `Write`. `cct:Explore`/`cct:architect`/`cct:ops` hold no GitHub MCP tool. `isolation: worktree` agents (`cct:coder`/`cct:tester`/language coders) cannot reach the main checkout for a sync.
+`cct:Explore`/`cct:code-reviewer` hold neither `Edit` nor `Write`. `cct:Explore`/`cct:architect`/`cct:ops` hold no GitHub MCP tool. `isolation: worktree` agents (`cct:coder`/language coders) cannot reach the main checkout for a sync.
 
 **PO responsibility:** if an agent lacks a needed tool, it returns the work product and the PO performs the git/GitHub I/O.
 
@@ -55,7 +55,7 @@ Look-up reference, not a read-through — load on demand (`CLAUDE.md` -> *Sessio
 ## Model & Effort Policy
 
 - Orchestrator = session model via `/model`: `fable` for T3/T4, `opus` for T1/T2. Workers run `sonnet`; `cct:architect`/`cct:code-reviewer` run `opus` at `effort: xhigh`; `cct:Explore` runs `haiku` at `effort: low`.
-- Session effort is deliberately **unset**; raise it per role via the agent file's `effort:`, or `/effort` for one session. Typed agents own their `model`; a type without one (general-purpose, built-ins) gets the project default via the plugin's `model-floor` hook unless you pass one.
+- Session effort is deliberately **unset**; raise it per role via the agent file's `effort:`, or `/effort` for one session. Typed agents own their `model`; a spawn of a type without one (general-purpose, built-ins) that names no `model` is refused by the plugin's `model-floor` hook, which names the project default: pass `model` on every such spawn.
 - Aliases only, never a pinned `claude-*` id.
 - Model choice follows the user-level ladder: cheap first, one step up on failure; reviewers and the architect never below `opus`.
 - Wrong answer despite full context -> bigger model. Skipped files/steps -> raise `effort`.
@@ -157,7 +157,7 @@ Item: {B-<n> | #N | none}
 ## Definition of done
 {tests to pass} + `cct-gate` green (it gates the current directory, or the work tree given as its one argument: `cct-gate <absolute worktree path>`), then PR.
 
-Context: the GitHub issue (reference only). Workflow: implement -> gate -> commit -> push -> create PR (`--body-file`, with `Closes #N`) -> report the PR URL.
+Context: the GitHub issue (reference only). Workflow: implement -> commit -> gate -> push -> create PR (`--body-file`, with `Closes #N`) -> report the PR URL.
 ```
 
 **plan-files mode (T2-T3):** same shape as above, except the Task line reads `Task: {title}. Worktree: {path}, branch: {branch}.` (no issue number), the workflow gains "move the item into `### Done` in `PROJECT_STATE.md`" before commit, plus `Architect guidance: {summary or "none"}` and `Context: {plan_file_path} if one exists (reference only)`.
@@ -191,10 +191,10 @@ See `PROJECT_CONTEXT.md` for the worktree base path; see Mode Behavior Table for
 - Max parallel workstreams as specified in `PROJECT_CONTEXT.md`. Architect **must** flag scope conflicts before parallel work begins.
 - Completion cleanup (remove worktree, delete branch) is Merge Protocol step 6.
 - `isolation: worktree` cuts from **`origin/main`**, not local `main` or the session branch — a worktree coder lags until an unlanded session PR lands. PO check: `git rev-list --count <base>..<session-branch>` = 0, and `git cat-file -e <base>:<path>` succeeds for every file the brief names. Untracked files are never in the worktree — hand the coder an absolute path.
+- A coder with `isolation: worktree` works where the harness puts it (`<repo>/.claude/worktrees/agent-<id>`), not in a folder the brief names. That worktree holds the coder's branch until it is removed: remove the worktree before checking that branch out elsewhere. The harness removes an unchanged one itself.
 
-**Inside an isolated worktree, the harness refuses commands it cannot show are confined to that worktree** (measured: 59 refusals in one day). An agent therefore:
-- writes literal absolute paths in `git`, `sed`, `find` and `npm` commands, with no shell variables and no brace expansion (`$W`, `{a,b}`) — put a longer sequence in a script file and run `bash <path>`;
-- never points `git -C` at the shared checkout — run git from the worktree itself;
+**Inside an isolated worktree, the harness refuses only git aimed outside it** (since Claude Code 2.1.345). An agent therefore:
+- never points `git -C` or `cd` at the shared checkout;
 - creates another worktree from its own worktree, `git worktree add <abs path> -b <branch>`, not via `-C`; to gate a worktree, pass its path to `cct-gate`.
 
 **Background jobs outlive the agent that spawned them:** A backgrounded job is not scoped to the agent that started it — a `sleep`-and-act cleanup deleted a live lock an hour after its agent handed back (MM-Agent, 2026-09-22), and a stopped gate's children outlived `TaskStop`, kill denied to the noticing agent (this toolkit, same day). Rules: cleanup belongs in the agent's OWN final turn or is handed to a NAMED successor; a successor that finds a resource already released SAYS so instead of claiming it; the noticing agent may be denied the kill, so report the pid and command line — never assume it stopped.
@@ -216,8 +216,8 @@ After review and testing pass, the developer executes the merge — git/GitHub M
    push produces no run); fix before merging if it fails.
 4. Run the gate on the rebased head: `cct-gate` (or `cct-gate <absolute worktree path>`
    from any directory, so no wrapper script is needed) writes
-   the gate artifact for the work tree's HEAD (the current directory, or the one given) — the ONLY accepted green;
-   commit exactly what was gated. The plugin's `gate-before-merge` hook blocks
+   the gate artifact for the work tree's HEAD (the current directory, or the one given) — the ONLY accepted green.
+   The plugin's `gate-before-merge` hook blocks
    merge tools without a fresh, matching artifact (< 60 min) unless
    PROJECT_CONTEXT.md's **Gate** field is unset.
 5. Squash-merge via GitHub MCP; verify it succeeded.

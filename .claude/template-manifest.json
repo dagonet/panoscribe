@@ -13,8 +13,8 @@
     "TECH_STACK": "Python 3.11, uv"
   },
   "manifest_version": 4,
-  "template_version": "v7.1.0",
-  "template_commit": "e5729b4f84197a0684fef44d29ee721b4df378f0",
+  "template_version": "v7.2.0",
+  "template_commit": "a3a0bc54c2028073ea394e9e0fcdeaa4f10b3ee9",
   "requires_server": ">=4.1.0",
   "files": {
     ".claude/project-instructions.md": {
@@ -42,7 +42,7 @@
       "ownership": "once"
     },
     "AGENT_TEAM.md": {
-      "hash": "sha256:8fad5953276b5362d70a6f5ab7e5341f88fc5d4d189a02c628fe01aa0fafbe06",
+      "hash": "sha256:a372ecc36569b1ab24ad51bef217ac7a3fa7ca65b367645ef91937914c3d427f",
       "ownership": "template"
     },
     "CLAUDE.md": {
