@@ -5,7 +5,7 @@
 - **Goal:** No active feature work. v0.10.1 is released (2026-11-09: PyPI, TestPyPI and the GitHub Release). It shipped #188 (Arabic reading order), #189 (avoid AV1 downloads, clear error when no frame decodes) and #191 (OCR settings checked before any download).
   - PR #174 was closed on 2026-11-12 with a thank-you comment: 0.10.0/0.10.1 support rapidocr 3.10.
   - Open on GitHub: #84 (remote OCR, parked, `priority:3`). #77 was closed on 2026-11-26 as completed: opt-in remote speech recognition shipped in v0.9.0 (#177); its remaining remote-OCR part is #84.
-- **Current step:** Toolkit sync to v7.1.0 (branch `chore/sync-template-v7.1.0`). The backlog lives in GitHub issues (`Task source: github-issues`, user's choice on 2026-11-25).
+- **Current step:** None. The last change was the toolkit sync to v7.2.0 (2026-12-16). The backlog lives in GitHub issues (`Task source: github-issues`, user's choice on 2026-11-25).
   - Agents and hooks come from the `cct` plugin. Python work goes to `python-tools:python-coder` (installed 2026-11-26).
 - **Next step:** Remaining follow-ups for the maintainer to prioritise:
   - The weak Korean, Hindi and Telugu reads.
@@ -27,7 +27,14 @@ _No active sprint._
 
 ## Toolkit
 
-**claude-code-toolkit v7.1.0** (`e5729b4f`, the tag itself), synced 2026-11-30 (agent-host-1): no template file changed for this project (8 identical, 7 once-class present, no line offers); manifest stamp only, and the once-note open since v6.2.0 is cleared. `template_verify` post_commit: **21 PASS, 0 FAIL, 0 SKIP, 9 INFO** (`server_skew` PASS: server and checkout both at the tag). Skill body v7.1.0, server 7.1.0.
+**claude-code-toolkit v7.2.0** (`a3a0bc54`, three docs-only commits past the tag, tracked tree identical), synced 2026-12-16 (agent-host-1). One template file changed, `AGENT_TEAM.md`:
+- An Agent spawn of a type without its own model (general-purpose, the built-ins) must name `model`; the plugin's `model-floor` hook now refuses it instead of filling one in.
+- The gate runs after the last commit, not before it.
+- Inside an isolated worktree only git aimed at the shared checkout is refused (needs Claude Code 2.1.345+; this host runs 2.1.347).
+
+`template_verify` post_commit: **21 PASS, 0 FAIL, 0 SKIP, 9 INFO** (`server_skew` PASS). Skill body v7.2.0, server 7.2.0.
+
+From v7.1.0 (`e5729b4f`, the tag itself), synced 2026-11-30 (#199, agent-host-1): no template file changed for this project (8 identical, 7 once-class present, no line offers); manifest stamp only, and the once-note open since v6.2.0 is cleared. `template_verify` post_commit: **21 PASS, 0 FAIL, 0 SKIP, 9 INFO** (`server_skew` PASS: server and checkout both at the tag). Skill body v7.1.0, server 7.1.0.
 
 From v7.0.0 (`3efb5796`, two docs-only commits past the tag, tracked tree identical), synced 2026-11-25 (#197, agent-host-1). Four template files changed:
 - `CLAUDE.md` and `.claude/rules/python.md`: Python work routes to `cct:coder`, or to `python-tools:python-coder` where that optional plugin is installed. `cct:python-coder` no longer exists.
@@ -36,7 +43,7 @@ From v7.0.0 (`3efb5796`, two docs-only commits past the tag, tracked tree identi
 
 The backlog now lives in GitHub issues (`Task source: github-issues`): an item is issue `#N`, rank is the label `priority:1`..`3`, and an open issue without one is untriaged. The plugin's `backlog-item-check` refuses a PR whose body has neither `Closes #N` (or Fixes/Resolves) nor a line `Item: none`. `gh pr create` takes its body only from `--body-file <plain absolute path>`.
 
-Installed here: `cct`, `cct-guards`, `cct-learning`, `cct-helpers` and `python-tools` (all 7.1.0; `python-tools` since 2026-11-26). `cct-jev` is not installed.
+Installed here: `cct`, `cct-guards`, `cct-learning`, `cct-helpers` and `python-tools` (all 7.2.0; `python-tools` since 2026-11-26). `cct-jev` is not installed.
 
 `PROJECT_CONTEXT.md` is `once`-class, so template wording changes never arrive by sync; `template_verify`'s `once_notes_changed` INFO is the only signal. From the v7.0.0 notes, the post-edit build comment was adopted in #197 and the Ollama line (usage rules now in the `mcp-usage` skill from `cct-helpers`) on 2026-11-26. `template_verify` post_commit: **20 PASS, 0 FAIL, 0 SKIP, 10 INFO** (`server_skew` INFO: the checkout is past the server's imported commit, `server/` unchanged).
 
@@ -84,7 +91,8 @@ Sync history since v3.0.0:
 | v4.1.1 | `eef42779` | #151 | v4.1.0 rollout patch: four enforcement scripts updated; the `#20` dropped-`reason` repair applied by hand |
 | — | — | #152–#154 | Worktree base moved under `g:/git/.worktrees/panoscribe`; `dist` artifact retention 3 days; `.claude/worktrees/` gitignored; always-on gate-artifact rule corrected |
 | v4.2.0 | `d95cf57c` | #155 | Carries v4.1.2's nine template changes (8 hook scripts + `AGENT_TEAM.md`): backslash-continuation join, whole-line comment strip before the verb scan, filesystem case-fold probe, byte-measured `cmd_len`, widened gate fingerprint. No conflicts, no local edits, no migration; the hand-restored `reason` annotation survived finalize |
-| v7.1.0 | `e5729b4f` | (this PR) | No template change for this project: 8 identical, 7 once-class present, no conflicts, no new or deleted files, no migration, no line offers. Manifest stamp only; the `PROJECT_CONTEXT.md` once-note open since v6.2.0 cleared (adopted in #197 and #198). Skill body v7.1.0, server 7.1.0 at the tag |
+| v7.2.0 | `a3a0bc54` | (this PR) | One update: `AGENT_TEAM.md` (spawns name their model, gate after the last commit, shorter worktree rules). No conflicts, no new or deleted files, no migration, no line offers. Skill body v7.2.0, server 7.2.0 |
+| v7.1.0 | `e5729b4f` | #199 | No template change for this project: 8 identical, 7 once-class present, no conflicts, no new or deleted files, no migration, no line offers. Manifest stamp only; the `PROJECT_CONTEXT.md` once-note open since v6.2.0 cleared (adopted in #197 and #198). Skill body v7.1.0, server 7.1.0 at the tag |
 | v7.0.0 | `3efb5796` | #197 | Four updates: `CLAUDE.md`, `.claude/rules/python.md` (agent rename), `AGENT_TEAM.md` (Backlog section) and `.claude/settings.json` (`onFailure: block`). No conflicts, no new or deleted files. The backlog moves to GitHub issues (`Task source: github-issues`). Skill body v7.0.0, server 7.0.0 |
 | v6.2.0 | `8408c68e` | #196 | No template change for this project: 8 identical, 7 once-class present, no conflicts, no new or deleted files, no migration. Manifest stamp only; skill body v6.2.0, server 6.2.0 at the checkout's HEAD |
 | v6.1.0 | `e1ef98a0` | #195 | Three updates: `.claude/settings.json` (plugin-form MCP names), `hooks/lib/json.sh` (lone surrogate), `hooks/lib/git-cmd.sh` (one-pass `-C` protection). No conflicts, no new or deleted files. Record added late, in the v6.2.0 PR |
