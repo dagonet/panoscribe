@@ -13,8 +13,8 @@
     "TECH_STACK": "Python 3.11, uv"
   },
   "manifest_version": 4,
-  "template_version": "v7.2.0",
-  "template_commit": "a3a0bc54c2028073ea394e9e0fcdeaa4f10b3ee9",
+  "template_version": "v7.2.1",
+  "template_commit": "99f5fb8d8b26962064be62cfcdc984b4231e727d",
   "requires_server": ">=4.1.0",
   "files": {
     ".claude/project-instructions.md": {
